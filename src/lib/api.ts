@@ -29,7 +29,6 @@ import type {
 import type { FinancialSummaryResult, InventoryValuationSummary } from './businessRules';
 import {
   buildDeterministicBiFallback,
-  buildStandaloneAiSnapshot,
   handleStandaloneApiRequest,
 } from './standaloneStore';
 
@@ -151,24 +150,6 @@ export async function runAiAnalysis(payload: {
   };
 }): Promise<AiAnalysisResponse> {
   if (resolvedBackendMode === 'standalone') {
-    // Try Vercel Serverless Function /api/ai/analyze first (uses server-side GEMINI_API_KEY if configured)
-    try {
-      const res = await fetch('/api/ai/analyze', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-Portal': 'Owner Portal',
-          'X-Actor': 'Vikram Deshmukh',
-        },
-        body: JSON.stringify({ ...payload, snapshot: buildStandaloneAiSnapshot() }),
-      });
-      const contentType = res.headers.get('content-type') || '';
-      if (res.ok && contentType.includes('application/json')) {
-        return (await res.json()) as AiAnalysisResponse;
-      }
-    } catch {
-      // Fall through to deterministic ERP analytics engine below
-    }
     return buildDeterministicBiFallback(payload);
   }
 
