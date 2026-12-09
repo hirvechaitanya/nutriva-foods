@@ -1,0 +1,8 @@
+{
+  "name": "NUTRIVA Foods Business Management",
+  "description": "Complete business management platform for NUTRIVA Foods (Pune, Maharashtra) covering manufacturing, FEFO inventory, quality control, HR, CRM, finance, workflow automation, analytics, and AI business intelligence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
